@@ -3,101 +3,166 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إلى سولا ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ست نجوم لسولا ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
+ margin:0;min-height:100vh;color:white;text-align:center;
  font-family:Tahoma,Arial;
- background:linear-gradient(145deg,#250b20,#702b50,#bd6685);
- color:white;text-align:center;
- min-height:100vh;padding:25px 15px;
+ background:radial-gradient(ellipse at 50% 100%,#44204f,#17102e 55%,#080817);
+ overflow-x:hidden;padding:20px 12px;
+}
+h1{color:#ffd6eb;text-shadow:0 0 18px #ff71b5}
+p{line-height:2;font-size:16px}
+.intro{max-width:480px;margin:35px auto}
+.small{color:#e8c5df}
+.sky{
+ max-width:480px;height:460px;margin:20px auto;
+ position:relative;border-radius:28px;
+ background:radial-gradient(circle,#ffffff0c,transparent 70%);
+ border:1px solid #ffffff20;
+}
+.star{
+ position:absolute;background:transparent;border:0;
+ color:#ffe9a5;font-size:39px;
+ filter:drop-shadow(0 0 12px #ffe69a);
+ animation:shine 1.5s infinite alternate;
+ cursor:pointer;padding:8px;
+}
+.star.done{color:#ff83c1;filter:drop-shadow(0 0 18px #ff66b4)}
+@keyframes shine{to{transform:scale(1.3);opacity:.65}}
+.s1{top:8%;left:12%}
+.s2{top:8%;right:12%}
+.s3{top:36%;left:5%}
+.s4{top:36%;right:5%}
+.s5{bottom:8%;left:22%}
+.s6{bottom:8%;right:22%}
+.center{
+ position:absolute;top:40%;left:50%;
+ transform:translate(-50%,-50%);
+ font-size:40px;color:#ffacd1;
+ text-shadow:0 0 30px #ff69b4;
 }
 .card{
- max-width:450px;margin:25px auto;
- padding:28px 20px;
- background:#ffffff18;
- border:1px solid #ffffff40;
- border-radius:25px;
- box-shadow:0 10px 35px #0005;
+ display:none;max-width:450px;margin:25px auto;
+ padding:24px;background:#ffffff12;
+ border:1px solid #ffffff30;border-radius:25px;
+ box-shadow:0 0 30px #0005;
 }
-h1{color:#ffd4e5;font-size:32px}
-p{line-height:2;font-size:17px}
+button.action{
+ background:#ffc5df;color:#612044;
+ border:0;border-radius:30px;padding:13px 24px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
 .eye{
- width:210px;height:210px;
- object-fit:cover;border-radius:50%;
- border:4px solid #ffd4e5;
- box-shadow:0 0 25px #ff9cce;
- margin:15px auto;
+ width:190px;height:190px;object-fit:cover;
+ border-radius:50%;border:4px solid #ffd5e9;
+ box-shadow:0 0 30px #ff83c1;margin:15px auto;
 }
-button{
- background:#ffb4d2;color:#551b3a;
- border:0;border-radius:30px;
- padding:14px 24px;font-size:17px;
- font-weight:bold;margin:12px;
+#final{display:none}
+.heart{font-size:85px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.spark{
+ position:fixed;pointer-events:none;
+ animation:float 7s linear forwards;
 }
-.hidden{display:none}
-.heart{position:fixed;bottom:-30px;
- animation:up 5s linear infinite;pointer-events:none}
-@keyframes up{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(300deg);opacity:0}
 }
 </style>
 </head>
 <body>
-<div class="card">
- <div style="font-size:35px">💗 🌸 💗</div>
- <h1>إلى أسيل.. سولا ❤️</h1>
+
+<div class="intro">
+ <div style="font-size:40px">🌙✨</div>
+ <h1>ست نجوم.. وحكاية اسمها سولا</h1>
  <p>
- فيه ناس وجودها بيخلي الأيام أحلى<br>
- وفيه حد وجوده لوحده حكاية جميلة<br>
- وإنتي بالنسبالي من أجمل الحكايات
+ يا أسيل.. عملتلك سما مخصوص<br>
+ فيها ست نجوم وكل نجمة وراها رسالة من قلبي<br>
+ افتحيهم واحدة واحدة واكتشفي حكايتك ⭐
  </p>
+ <p class="small">ست شهور من الحكاية ❤️</p>
+</div>
 
- <img class="eye" src="IMG-20261216-WA0024.jpg" alt="عين سولا">
+<div class="sky">
+ <div class="center">♡</div>
+ <button class="star s1" onclick="openStar(0,this)">★</button>
+ <button class="star s2" onclick="openStar(1,this)">★</button>
+ <button class="star s3" onclick="openStar(2,this)">★</button>
+ <button class="star s4" onclick="openStar(3,this)">★</button>
+ <button class="star s5" onclick="openStar(4,this)">★</button>
+ <button class="star s6" onclick="openStar(5,this)">★</button>
+</div>
 
- <h2>يا أجمل صدفة 🌷</h2>
+<p id="count">اكتشفتي 0 من 6 نجوم ⭐</p>
+
+<div class="card" id="message">
+ <h2 id="heading"></h2>
+ <p id="story"></p>
+ <div id="picture"></div>
+ <button class="action" onclick="closeCard()">ارجعي للنجوم ✨</button>
+</div>
+
+<div class="card" id="final">
+ <div class="heart">💗</div>
+ <h1>قلب من ست نجوم لسولا</h1>
  <p>
- أربعة شهور عدوا من وقت ما عرفنا بعض<br>
- وكل يوم فيهم ليه ذكرى مختلفة<br>
- وأجمل حاجة إنك بقيتي جزء من تفاصيل أيامي
+ بصي للسما يا أسيل<br>
+ الست نجوم اتجمعوا عشان يقولولك حاجة واحدة<br>
+ إن فيه حكاية جميلة اسمها سولا<br>
+ وإن كل نجمة في السما دي ليها رسالة ليكي<br>
+ <br>
+ ست شهور عدّوا ولسه في كلام كتير جوايا متحكيش<br>
+ ولسه في ذكريات حلوة كتير نتمنى نعيشها<br>
+ <br>
+ كل سنة وإنتي طيبة يا قمر 26 سبتمبر ❤️
  </p>
-
- <p>
- يا سولا يا صاحبة الضحكة اللي بتفرح القلب<br>
- ربنا يسعد قلبك ويكتبلك كل الخير<br>
- وتفضلي دايماً مبسوطة ومطمنة ❤️
- </p>
-
- <button onclick="showLove()">افتحي المفاجأة 🎁</button>
-
- <div id="surprise" class="hidden">
-  <h2>رسالة مخصوص ليكي ❤️</h2>
-  <p>
-  لو هختار كلمة توصف وجودك في حياتي<br>
-  هختار نعمة<br>
-  لأن في حاجات جميلة مش محتاجة كلام كتير<br>
-  وإنتي واحدة من أجمل الحاجات دي يا سولا
-  </p>
-  <div style="font-size:35px">❤️🥹🌹</div>
- </div>
- <p style="color:#ffd4e5">26 سبتمبر.. يوم ميلاد القمر 🌙</p>
- <p>من محمد إلى سولا ❤️</p>
+ <h2>من محمد إلى أسيل.. سولا 💌</h2>
 </div>
 
 <script>
-function showLove(){
- document.getElementById('surprise').classList.remove('hidden');
+const messages=[
+["النجمة الأولى ⭐","كل حكاية حلوة بيكون ليها بداية.. وبدايتنا من الحاجات اللي ليها مكانة خاصة عندي. مش لازم كل حاجة تتوصف بالكلام عشان تكون جميلة."],
+["النجمة التانية 🌸","ست شهور عدّوا.. وكل يوم فيهم بيأكدلي إن التفاصيل الصغيرة هي اللي بتعمل الذكريات الكبيرة. يا رب دايماً أيامك تكون حلوة."],
+["النجمة التالتة 💗","فاكرة لما قولتيلي إنك اتعلقتي بيا أوي في آخر 14 يوم؟ الكلمة دي فضلت في بالي.. لأنها كانت تفصيلة مميزة في حكايتنا."],
+["النجمة الرابعة 👁️","فيه حاجات حلوة مش محتاجة وصف.. وعشان كده حبيت أحط صورتك هنا وسط النجوم. لأنك تستاهلي مكان مميز في عالمك الصغير ده."],
+["النجمة الخامسة 🎂","26 سبتمبر.. يوم ميلاد أسيل. يا رب سنتك الجديدة تكون مليانة نجاح وفرحة وتحقيق لكل حاجة نفسك فيها. وتفضلي دايماً منورة."],
+["النجمة السادسة 💌","يا سولا.. أتمنى تفضلي دايماً فخورة بنفسك وبأحلامك. وأتمنى تلاقي في أيامك الجاية حاجات كتير تفرح قلبك. إنتي تستاهلي كل خير."]
+];
+
+let opened=new Set();
+
+function openStar(n,btn){
+ document.getElementById("heading").textContent=messages[n][0];
+ document.getElementById("story").textContent=messages[n][1];
+ document.getElementById("picture").innerHTML=
+ n===3?'<img class="eye" src="IMG-20261216-WA0024.jpg" alt="عين سولا">':'';
+ document.getElementById("message").style.display="block";
+ btn.classList.add("done");
+ opened.add(n);
+ document.getElementById("count").textContent=
+ "اكتشفتي "+opened.size+" من 6 نجوم ⭐";
+ if(opened.size===6){
+  setTimeout(()=>{
+   document.getElementById("message").style.display="none";
+   document.getElementById("final").style.display="block";
+   document.getElementById("final").scrollIntoView({behavior:"smooth"});
+  },600);
+ }
+}
+function closeCard(){
+ document.getElementById("message").style.display="none";
 }
 setInterval(()=>{
- const h=document.createElement('div');
- h.className='heart';
- h.innerHTML='❤️';
- h.style.left=Math.random()*100+'vw';
- h.style.fontSize=(15+Math.random()*20)+'px';
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),5000);
+ let s=document.createElement("span");
+ s.className="spark";
+ s.textContent=["✨","💗","⭐","🌸"][Math.floor(Math.random()*4)];
+ s.style.left=Math.random()*100+"%";
+ s.style.bottom="-25px";
+ s.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),7000);
 },500);
 </script>
 </body>
